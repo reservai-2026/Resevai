@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Vila Norte — Agendamentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#00C896;--vd:#00A37A;--bg:#F5F5F1;--w:#fff;--t:#111210;--t2:#888880;--bd:#E0E0D8;--am:#FFB800;--vm:#FF4D4D;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--t);}
+header{background:var(--w);border-bottom:1px solid var(--bd);padding:1rem 5%;display:flex;align-items:center;gap:1rem;position:sticky;top:0;z-index:50;}
+.brand-av{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,#00C896,#00A37A);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;color:#fff;}
+.brand-name{font-size:1rem;font-weight:800;}
+.brand-loc{font-size:.75rem;color:var(--t2);}
+.h-right{margin-left:auto;display:flex;align-items:center;gap:1rem;}
+.stars-wrap{text-align:right;}
+.stars-v{color:var(--am);font-size:.82rem;}
+.stars-c{font-size:.72rem;color:var(--t2);}
+.btn-wa{display:flex;align-items:center;gap:.4rem;background:#25D366;color:#fff;padding:.48rem .95rem;border-radius:7px;font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s;}
+.btn-wa:hover{background:#1ebe5d;}
+.hero-b{background:linear-gradient(135deg,#0A2E22,#0D3D2E);padding:2.5rem 5%;text-align:center;}
+.hero-b h2{font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:.4rem;}
+.hero-b p{color:rgba(255,255,255,.45);font-size:.875rem;font-weight:400;}
+.main{max-width:1060px;margin:0 auto;padding:1.8rem 5%;display:grid;grid-template-columns:1fr 370px;gap:1.4rem;}
+.space-card{background:var(--w);border:1px solid var(--bd);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .25s;}
+.space-card:hover{border-color:var(--v);box-shadow:0 4px 20px rgba(0,200,150,.1);transform:translateY(-2px);}
+.sp-img{height:165px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;}
+.av-badge{position:absolute;top:10px;right:10px;padding:3px 9px;border-radius:5px;font-size:.7rem;font-weight:700;}
+.av-free{background:rgba(0,200,150,.9);color:#0A0A0A;}
+.av-few{background:rgba(255,184,0,.9);color:#0A0A0A;}
+.sp-body{padding:1.2rem 1.4rem;}
+.sp-name{font-size:1rem;font-weight:800;margin-bottom:.2rem;}
+.sp-cap{font-size:.75rem;color:var(--t2);margin-bottom:.8rem;}
+.sp-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.9rem;}
+.tag{background:var(--bg);border:1px solid var(--bd);padding:2px 8px;border-radius:5px;font-size:.7rem;color:var(--t2);}
+.sp-rules{background:#FFFBEB;border:1px solid #FFE69A;border-radius:9px;padding:.6rem .9rem;font-size:.76rem;color:#7A5C00;margin-bottom:.9rem;}
+.sp-foot{display:flex;align-items:center;justify-content:space-between;}
+.sp-rating{display:flex;align-items:center;gap:.3rem;font-size:.78rem;}
+.sp-rating span{color:var(--am);}
+.sp-rating em{color:var(--t2);font-style:normal;}
+.btn-res{background:var(--v);color:#0A0A0A;padding:.55rem 1.3rem;border-radius:7px;font-weight:700;font-size:.84rem;border:none;cursor:pointer;transition:all .2s;}
+.btn-res:hover{background:var(--vd);}
+.book-panel{position:sticky;top:82px;}
+.book-card{background:var(--w);border:1px solid var(--bd);border-radius:18px;overflow:hidden;}
+.book-head{background:linear-gradient(135deg,#0A2E22,#0D3D2E);padding:1.3rem 1.5rem;color:#fff;}
+.book-head h3{font-size:.95rem;font-weight:700;margin-bottom:.2rem;}
+.book-head p{font-size:.75rem;color:rgba(255,255,255,.45);font-weight:400;}
+.book-body{padding:1.4rem;}
+.fl{font-size:.7rem;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;display:block;}
+.finp{width:100%;padding:.62rem .9rem;border:1px solid var(--bd);border-radius:9px;font-size:.86rem;font-family:inherit;background:var(--bg);color:var(--t);outline:none;transition:border-color .2s;}
+.fi:focus{border-color:var(--v);background:#fff;}
+.fg{margin-bottom:1rem;}
+.mcal{margin-bottom:1rem;}
+.mcal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem;}
+.mcal-title{font-size:.86rem;font-weight:700;}
+.cnav{background:none;border:1px solid var(--bd);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:.78rem;display:flex;align-items:center;justify-content:center;}
+.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.mhd{font-size:.62rem;font-weight:600;text-align:center;color:var(--t2);padding:.2rem 0;}
+.md{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.72rem;cursor:pointer;transition:all .15s;user-select:none;}
+.md:hover:not(.md-dis):not(.md-occ){background:rgba(0,200,150,.1);}
+.md.md-today{border:1px solid var(--v);color:var(--v);font-weight:700;}
+.md.md-sel{background:var(--v);color:#0A0A0A;font-weight:700;}
+.md.md-range{background:rgba(0,200,150,.15);color:var(--vd);}
+.md.md-occ{background:rgba(255,77,77,.07);color:var(--vm);cursor:not-allowed;}
+.md.md-dis{opacity:.3;cursor:not-allowed;}
+.md.md-other{opacity:.2;}
+.val-box{background:rgba(0,200,150,.07);border:1px solid rgba(0,200,150,.2);border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;display:none;}
+.val-box.show{display:block;}
+.val-l{font-size:.72rem;color:var(--vd);margin-bottom:.2rem;}
+.val-v{font-size:1.3rem;font-weight:800;color:var(--vd);}
+.val-det{font-size:.72rem;color:var(--t2);margin-top:.15rem;}
+.btn-sub{width:100%;padding:.82rem;background:var(--v);color:#0A0A0A;border:none;border-radius:9px;font-weight:700;font-size:.92rem;cursor:pointer;transition:all .2s;font-family:inherit;}
+.btn-sub:hover{background:var(--vd);}
+.no-acc{text-align:center;font-size:.7rem;color:var(--t2);margin-top:.7rem;}
+.no-acc em{color:var(--v);font-style:normal;}
+.reviews{margin-top:1.5rem;}
+.rev-item{background:var(--w);border:1px solid var(--bd);border-radius:14px;padding:1.1rem 1.3rem;margin-bottom:.8rem;}
+.rev-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem;}
+.rev-auth{display:flex;align-items:center;gap:.65rem;}
+.rev-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--vd));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.68rem;color:#0A0A0A;}
+.rev-nm{font-size:.83rem;font-weight:600;}
+.rev-st{color:var(--am);font-size:.75rem;}
+.rev-date{font-size:.7rem;color:var(--t2);}
+.rev-txt{font-size:.83rem;color:var(--t2);line-height:1.72;font-weight:400;}
+/* SPACE MODAL */
+.m-ov{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(5px);display:none;align-items:flex-start;justify-content:center;z-index:200;padding:2rem;overflow-y:auto;}
+.m-ov.open{display:flex;}
+.m-box{background:var(--w);border-radius:20px;width:100%;max-width:580px;margin:auto;overflow:hidden;}
+.m-imgs{height:220px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;}
+.m-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.4);border:none;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.m-body{padding:1.6rem;}
+.m-name{font-size:1.3rem;font-weight:800;margin-bottom:.3rem;}
+.m-cap{font-size:.8rem;color:var(--t2);margin-bottom:1rem;}
+.m-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;}
+.m-rules{background:#FFFBEB;border:1px solid #FFE69A;border-radius:9px;padding:.7rem 1rem;font-size:.8rem;color:#7A5C00;margin-bottom:1.2rem;}
+.m-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:1.2rem;}
+.m-photo{aspect-ratio:1.2;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:2rem;}
+.m-foot{padding:1rem 1.6rem;border-top:1px solid var(--bd);display:flex;gap:.8rem;}
+.btn-res2{flex:1;padding:.78rem;background:var(--v);color:#0A0A0A;border:none;border-radius:8px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;}
+.suc-ov{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:300;}
+.suc-ov.open{display:flex;}
+.suc-box{background:var(--w);border-radius:20px;padding:2.5rem 2rem;text-align:center;max-width:340px;width:90%;}
+.suc-icon{font-size:2.8rem;margin-bottom:.9rem;}
+.suc-box h3{font-size:1.3rem;font-weight:800;margin-bottom:.5rem;}
+.suc-box p{color:var(--t2);font-size:.88rem;line-height:1.7;margin-bottom:1.4rem;font-weight:400;}
+@media(max-width:768px){.main{grid-template-columns:1fr;}.book-panel{position:static;}.h-right .stars-wrap{display:none;}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-av">VN</div>
+  <div><div class="brand-name">Espaço Vila Norte</div><div class="brand-loc">📍 Av. das Palmeiras, 450 — São Paulo</div></div>
+  <div class="h-right">
+    <div class="stars-wrap"><div class="stars-v">★★★★★</div><div class="stars-c">4.9 · 38 avaliações</div></div>
+    <a href="#" class="btn-wa">💬 WhatsApp</a>
+  </div>
+</header>
+
+<div class="hero-b">
+  <h2>Espaço Vila Norte</h2>
+  <p>Clique em um espaço para ver detalhes e fazer sua reserva</p>
+</div>
+
+<div class="main">
+  <div>
+    <div style="font-size:.95rem;font-weight:700;margin-bottom:1rem;">Espaços disponíveis</div>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <div class="space-card" onclick="openSpace('churrasco')">
+        <div class="sp-img" style="background:linear-gradient(135deg,#2d1a0d,#3d2510)">🍖<div class="av-badge av-free">● Disponível hoje</div></div>
+        <div class="sp-body">
+          <div class="sp-name">Churrasqueira Gourmet</div>
+          <div class="sp-cap">👥 Até 30 pessoas</div>
+          <div class="sp-tags"><div class="tag">🔥 Carvão</div><div class="tag">🚿 Vestiário</div><div class="tag">🅿️ Estacionamento</div><div class="tag">🎵 Som</div></div>
+          <div class="sp-rules">⚠️ Não é permitido levar animais. Música até 22h.</div>
+          <div class="sp-foot"><div class="sp-rating"><span>★★★★★</span> 4.9 <em>(24 avaliações)</em></div><button class="btn-res" onclick="event.stopPropagation();selectSpaceBook('Churrasqueira Gourmet',120)">Reservar →</button></div>
+        </div>
+      </div>
+      <div class="space-card" onclick="openSpace('salao')">
+        <div class="sp-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🎉<div class="av-badge av-few">⚡ Poucos horários</div></div>
+        <div class="sp-body">
+          <div class="sp-name">Salão de Festas</div>
+          <div class="sp-cap">👥 Até 80 pessoas</div>
+          <div class="sp-tags"><div class="tag">🎤 Microfone</div><div class="tag">📽️ Projetor</div><div class="tag">❄️ Ar condicionado</div><div class="tag">🍽️ Cozinha</div></div>
+          <div class="sp-rules">⚠️ Decoração não pode danificar paredes. Buffet externo permitido.</div>
+          <div class="sp-foot"><div class="sp-rating"><span>★★★★★</span> 4.8 <em>(18 avaliações)</em></div><button class="btn-res" onclick="event.stopPropagation();selectSpaceBook('Salão de Festas',200)">Reservar →</button></div>
+        </div>
+      </div>
+      <div class="space-card" onclick="openSpace('piscina')">
+        <div class="sp-img" style="background:linear-gradient(135deg,#0d1f2d,#1a3a4a)">🏊<div class="av-badge av-free">● Disponível hoje</div></div>
+        <div class="sp-body">
+          <div class="sp-name">Área da Piscina</div>
+          <div class="sp-cap">👥 Até 20 pessoas</div>
+          <div class="sp-tags"><div class="tag">☀️ Área solar</div><div class="tag">🚿 Vestiário</div><div class="tag">🛁 Banheiro</div></div>
+          <div class="sp-rules">⚠️ Touca obrigatória. Vidro proibido na área da piscina.</div>
+          <div class="sp-foot"><div class="sp-rating"><span>★★★★☆</span> 4.7 <em>(11 avaliações)</em></div><button class="btn-res" onclick="event.stopPropagation();selectSpaceBook('Área da Piscina',80)">Reservar →</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews">
+      <div style="font-size:.95rem;font-weight:700;margin-bottom:1rem;">Avaliações recentes</div>
+      <div class="rev-item"><div class="rev-h"><div class="rev-auth"><div class="rev-av">JS</div><div><div class="rev-nm">Julia Silva</div><div class="rev-st">★★★★★</div></div></div><div class="rev-date">há 3 dias</div></div><div class="rev-txt">Espaço incrível! A churrasqueira é enorme e bem equipada. O processo de reserva foi muito fácil e recebi confirmação pelo WhatsApp rapidinho.</div></div>
+      <div class="rev-item"><div class="rev-h"><div class="rev-auth"><div class="rev-av">RM</div><div><div class="rev-nm">Rafael Morais</div><div class="rev-st">★★★★★</div></div></div><div class="rev-date">há 1 semana</div></div><div class="rev-txt">Fiz o aniversário da minha filha no salão e foi tudo perfeito. O dono aprovou em menos de 1 hora. Super recomendo!</div></div>
+    </div>
+  </div>
+
+  <div class="book-panel">
+    <div class="book-card">
+      <div class="book-head"><h3 id="book-space-name">Selecione um espaço</h3><p>Sem cadastro — preencha e aguarde confirmação</p></div>
+      <div class="book-body">
+        <div class="mcal">
+          <div class="mcal-head"><button class="cnav">‹</button><div class="mcal-title">Março 2025</div><button class="cnav">›</button></div>
+          <div class="mg">
+            <div class="mhd">D</div><div class="mhd">S</div><div class="mhd">T</div><div class="mhd">Q</div><div class="mhd">Q</div><div class="mhd">S</div><div class="mhd">S</div>
+            <div class="md md-other">26</div><div class="md md-other">27</div><div class="md md-other">28</div>
+            <div class="md md-dis">1</div><div class="md md-dis">2</div><div class="md md-dis">3</div><div class="md md-dis md-occ">4</div>
+            <div class="md md-dis md-occ">5</div><div class="md md-dis">6</div><div class="md md-dis">7</div><div class="md md-dis">8</div><div class="md md-dis">9</div><div class="md md-dis">10</div><div class="md md-dis md-occ">11</div>
+            <div class="md md-today" data-day="12" onclick="pickDay(this)">12</div>
+            <div class="md" data-day="13" onclick="pickDay(this)">13</div><div class="md" data-day="14" onclick="pickDay(this)">14</div>
+            <div class="md" data-day="15" onclick="pickDay(this)">15</div><div class="md" data-day="16" onclick="pickDay(this)">16</div>
+            <div class="md" data-day="17" onclick="pickDay(this)">17</div><div class="md md-occ">18</div>
+            <div class="md" data-day="19" onclick="pickDay(this)">19</div><div class="md" data-day="20" onclick="pickDay(this)">20</div>
+            <div class="md" data-day="21" onclick="pickDay(this)">21</div><div class="md" data-day="22" onclick="pickDay(this)">22</div>
+            <div class="md" data-day="23" onclick="pickDay(this)">23</div><div class="md" data-day="24" onclick="pickDay(this)">24</div>
+            <div class="md md-occ">25</div>
+            <div class="md" data-day="26" onclick="pickDay(this)">26</div><div class="md" data-day="27" onclick="pickDay(this)">27</div>
+            <div class="md" data-day="28" onclick="pickDay(this)">28</div><div class="md" data-day="29" onclick="pickDay(this)">29</div>
+            <div class="md" data-day="30" onclick="pickDay(this)">30</div><div class="md" data-day="31" onclick="pickDay(this)">31</div>
+          </div>
+          <div style="display:flex;gap:1rem;margin-top:.7rem;padding-top:.7rem;border-top:1px solid var(--bd)">
+            <div style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;color:var(--t2)"><div style="width:7px;height:7px;border-radius:2px;background:rgba(255,77,77,.2)"></div>Ocupado</div>
+            <div style="display:flex;align-items:center;gap:.3rem;font-size:.68rem;color:var(--t2)"><div style="width:7px;height:7px;border-radius:2px;background:rgba(0,200,150,.35)"></div>Selecionado</div>
+          </div>
+        </div>
+        <div id="date-label" style="font-size:.78rem;color:var(--t2);margin-bottom:.8rem;">Clique para selecionar entrada e saída</div>
+        <div class="val-box" id="val-box">
+          <div class="val-l">Valor estimado para o período</div>
+          <div class="val-v" id="val-v">R$ 0,00</div>
+          <div class="val-det" id="val-det"></div>
+        </div>
+        <div class="fg"><label class="fl">Espaço</label>
+          <select class="finp" id="sel-space" onchange="onChangeSpace(this)">
+            <option value="">Selecione o espaço...</option>
+            <option value="120">Churrasqueira Gourmet — R$ 120/dia</option>
+            <option value="200">Salão de Festas — R$ 200/dia</option>
+            <option value="80">Área da Piscina — R$ 80/dia</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Seu nome completo</label><input class="finp" type="text" id="inp-nome" placeholder="Ex: Maria da Silva"></div>
+        <div class="fg"><label class="fl">WhatsApp para confirmação</label><input class="finp" type="tel" id="inp-tel" placeholder="(11) 99999-9999"></div>
+        <div class="fg"><label class="fl">Número de pessoas</label>
+          <select class="finp"><option>Selecione...</option><option>Até 10</option><option>10 – 20</option><option>20 – 30</option><option>30 – 50</option><option>Mais de 50</option></select>
+        </div>
+        <div class="fg"><label class="fl">Observações (opcional)</label><input class="finp" type="text" placeholder="Aniversário, decoração especial..."></div>
+        <button class="btn-sub" onclick="submitRes()">Solicitar Reserva →</button>
+        <div class="no-acc">🔒 Sem cadastro · Confirmação via <em>WhatsApp</em></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPACE MODAL -->
+<div class="m-ov" id="m-space">
+  <div class="m-box">
+    <div class="m-imgs" id="m-img">🍖<button class="m-close" onclick="closeM('m-space')">✕</button></div>
+    <div class="m-body">
+      <div class="m-name" id="m-name"></div>
+      <div class="m-cap" id="m-cap"></div>
+      <div class="m-tags" id="m-tags"></div>
+      <div class="m-photos" id="m-photos"></div>
+      <div class="m-rules" id="m-rules"></div>
+      <div style="margin-bottom:1rem"><div style="font-size:.78rem;font-weight:700;color:var(--t2);margin-bottom:.5rem">Avaliações</div><div id="m-reviews"></div></div>
+    </div>
+    <div class="m-foot"><button class="btn-res2" onclick="selectFromModal()">Reservar este espaço →</button></div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="suc-ov" id="m-suc">
+  <div class="suc-box">
+    <div class="suc-icon">🎉</div>
+    <h3>Solicitação enviada!</h3>
+    <p>Sua reserva foi enviada para aprovação. Você receberá uma confirmação pelo WhatsApp em breve.</p>
+    <button class="btn-sub" style="max-width:200px;margin:0 auto;display:block" onclick="closeM('m-suc')">Fechar</button>
+  </div>
+</div>
+
+<script>
+const SPACES={
+  churrasco:{emoji:'🍖',name:'Churrasqueira Gourmet',cap:'Até 30 pessoas',val:120,bg:'linear-gradient(135deg,#2d1a0d,#3d2510)',tags:['🔥 Carvão','🚿 Vestiário','🅿️ Estacionamento','🎵 Som'],rules:'⚠️ Não é permitido levar animais. Limpeza obrigatória. Música até 22h.',reviews:[{nm:'JS',name:'Julia S.',st:'★★★★★',txt:'Espaço incrível! Churrasqueira enorme e bem equipada.'},{nm:'CR',name:'Carlos R.',st:'★★★★★',txt:'Melhor espaço que já aluguei. Recomendo demais!'}]},
+  salao:{emoji:'🎉',name:'Salão de Festas',cap:'Até 80 pessoas',val:200,bg:'linear-gradient(135deg,#1a1a2e,#16213e)',tags:['🎤 Microfone','📽️ Projetor','❄️ Ar condicionado','🍽️ Cozinha'],rules:'⚠️ Decoração não pode danificar paredes. Buffet externo permitido.',reviews:[{nm:'RM',name:'Rafael M.',st:'★★★★★',txt:'Festa de formatura incrível! Espaço amplo e bem estruturado.'},{nm:'AM',name:'Ana M.',st:'★★★★☆',txt:'Ótimo espaço, o projetor foi perfeito.'}]},
+  piscina:{emoji:'🏊',name:'Área da Piscina',cap:'Até 20 pessoas',val:80,bg:'linear-gradient(135deg,#0d1f2d,#1a3a4a)',tags:['☀️ Área solar','🚿 Vestiário','🛁 Banheiro privativo'],rules:'⚠️ Touca obrigatória. Vidro proibido na área da piscina.',reviews:[{nm:'LP',name:'Lia P.',st:'★★★★★',txt:'Piscina sempre limpinha, área solar muito agradável!'},{nm:'TF',name:'Tiago F.',st:'★★★★☆',txt:'Boa estrutura, temperatura ótima.'}]}
+};
+let selStart=null,selEnd=null,curSpaceVal=0,currentModal=null;
+function pickDay(el){
+  if(el.classList.contains('md-dis')||el.classList.contains('md-occ'))return;
+  const day=parseInt(el.dataset.day);
+  if(!selStart||(selStart&&selEnd)){selStart=day;selEnd=null;clearRange();el.classList.add('md-sel');document.getElementById('date-label').textContent=`Entrada: ${day}/03 — clique em outra data para o período`;}
+  else{if(day<selStart){selEnd=selStart;selStart=day;}else selEnd=day;renderRange();const dias=selEnd-selStart+1;document.getElementById('date-label').textContent=`${selStart}/03 até ${selEnd}/03 — ${dias} dia${dias>1?'s':''}`;updateVal();}
+}
+function clearRange(){document.querySelectorAll('.md').forEach(d=>{d.classList.remove('md-sel','md-range');});}
+function renderRange(){
+  clearRange();
+  document.querySelectorAll('.md[data-day]').forEach(d=>{
+    const v=parseInt(d.dataset.day);
+    if(v===selStart||v===selEnd)d.classList.add('md-sel');
+    else if(v>selStart&&v<selEnd){if(!d.classList.contains('md-occ'))d.classList.add('md-range');}
+  });
+}
+function updateVal(){
+  if(!selStart||!selEnd)return;
+  const dias=selEnd-selStart+1;const total=dias*curSpaceVal;
+  const vb=document.getElementById('val-box');
+  if(curSpaceVal>0&&total>0){vb.classList.add('show');document.getElementById('val-v').textContent=`R$ ${total.toFixed(2).replace('.',',')}`;document.getElementById('val-det').textContent=`${dias} dia${dias>1?'s':''} × R$ ${curSpaceVal},00/dia`;}
+  else{vb.classList.remove('show');}
+}
+function onChangeSpace(sel){
+  curSpaceVal=parseInt(sel.value)||0;
+  const names={'120':'Churrasqueira Gourmet','200':'Salão de Festas','80':'Área da Piscina'};
+  document.getElementById('book-space-name').textContent=names[sel.value]||'Selecione um espaço';
+  updateVal();
+}
+function selectSpaceBook(name,val){
+  curSpaceVal=val;
+  const sel=document.getElementById('sel-space');
+  for(let o of sel.options)if(o.value==val){o.selected=true;break;}
+  document.getElementById('book-space-name').textContent=name;
+  updateVal();
+  document.querySelector('.book-panel').scrollIntoView({behavior:'smooth'});
+}
+function openSpace(id){
+  const sp=SPACES[id];currentModal=id;
+  document.getElementById('m-img').style.background=sp.bg;
+  document.getElementById('m-img').innerHTML=`${sp.emoji}<button class="m-close" onclick="closeM('m-space')">✕</button>`;
+  document.getElementById('m-name').textContent=sp.name;
+  document.getElementById('m-cap').textContent=`👥 ${sp.cap} · R$ ${sp.val}/dia`;
+  document.getElementById('m-tags').innerHTML=sp.tags.map(t=>`<div class="tag">${t}</div>`).join('');
+  document.getElementById('m-rules').textContent=sp.rules;
+  document.getElementById('m-photos').innerHTML=[sp.emoji,sp.emoji,sp.emoji].map((e,i)=>`<div class="m-photo" style="background:${sp.bg};opacity:${1-i*.2}">${e}</div>`).join('');
+  document.getElementById('m-reviews').innerHTML=sp.reviews.map(r=>`<div style="padding:.6rem 0;border-bottom:1px solid var(--bd)"><div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem"><div class="rev-av">${r.nm}</div><div><div style="font-size:.82rem;font-weight:600">${r.name}</div><div style="color:var(--am);font-size:.72rem">${r.st}</div></div></div><div class="rev-txt">${r.txt}</div></div>`).join('');
+  document.getElementById('m-space').classList.add('open');
+}
+function selectFromModal(){if(currentModal){const sp=SPACES[currentModal];selectSpaceBook(sp.name,sp.val);closeM('m-space');}}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+function submitRes(){
+  const nome=document.getElementById('inp-nome').value;
+  const tel=document.getElementById('inp-tel').value;
+  const space=document.getElementById('sel-space').value;
+  if(!nome||!tel||!space||!selStart){alert('Preencha seu nome, WhatsApp, espaço e selecione pelo menos uma data.');return;}
+  document.getElementById('m-suc').classList.add('open');
+}
+</script>
+</body>
+</html>
